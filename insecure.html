@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insecure Demo – HTTP</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <h1>Insecure Demo (HTTP)</h1>
+    <p>Data is sent over an unencrypted connection – vulnerable to MITM.</p>
+  </header>
+
+  <section class="products">
+    <div class="product-card">
+      <h3>Red Velvet Cake</h3>
+      <p class="price">₹ 500</p>
+    </div>
+    <div class="product-card">
+      <h3>Chocolate Truffle</h3>
+      <p class="price">₹ 350</p>
+    </div>
+    <div class="product-card">
+      <h3>Masala Chai</h3>
+      <p class="price">₹ 80</p>
+    </div>
+  </section>
+
+  <form id="payForm">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required />
+    <label for="amount">Amount (₹)</label>
+    <input type="number" id="amount" name="amount" required />
+    <button type="submit">Pay Now</button>
+  </form>
+
+  <div id="response"></div>
+
+  <!-- Hacker Modal Simulation -->
+  <div id="hacker-modal" class="modal hidden">
+    <div class="modal-content hacker-theme">
+      <h2 class="glitch" data-text="ATTACK INTERCEPTED">ATTACK INTERCEPTED</h2>
+      <p>Data is sent over HTTP in plain text. A Man-in-the-Middle can read and modify it!</p>
+      
+      <div class="intercepted-data">
+        <p><strong>Original Payload:</strong></p>
+        <pre id="original-payload"></pre>
+      </div>
+      
+      <div class="hacker-action hidden" id="hacker-action-div">
+        <p><strong>Tampering...</strong> Changing amount to ₹10000 & redirecting funds to Hacker's account.</p>
+        <pre id="tampered-payload"></pre>
+      </div>
+      
+      <button id="forward-btn" class="hacker-btn hidden">Forward Tampered Data to Server</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Demo for educational purposes only.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

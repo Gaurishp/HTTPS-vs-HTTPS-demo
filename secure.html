@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Demo – HTTPS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <h1>Secure Demo (HTTPS)</h1>
+    <p>Data is encrypted via SSL/TLS – protected from MITM.</p>
+  </header>
+
+  <section class="products">
+    <div class="product-card">
+      <h3>Red Velvet Cake</h3>
+      <p class="price">₹ 500</p>
+    </div>
+    <div class="product-card">
+      <h3>Chocolate Truffle</h3>
+      <p class="price">₹ 350</p>
+    </div>
+    <div class="product-card">
+      <h3>Masala Chai</h3>
+      <p class="price">₹ 80</p>
+    </div>
+  </section>
+
+  <form id="payForm">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required />
+    <label for="amount">Amount (₹)</label>
+    <input type="number" id="amount" name="amount" required />
+    <button type="submit">Pay Now</button>
+  </form>
+
+  <div id="response"></div>
+
+  <!-- Secure Modal Simulation -->
+  <div id="secure-modal" class="modal hidden">
+    <div class="modal-content secure-theme">
+      <h2>🔒 Secure Connection</h2>
+      <p>Data is sent over HTTPS. The connection is encrypted with SSL/TLS.</p>
+      
+      <div class="intercepted-data">
+        <p><strong>Attacker Sees (Encrypted):</strong></p>
+        <pre id="encrypted-payload"></pre>
+      </div>
+      
+      <div class="hacker-action hidden" id="secure-action-div">
+        <p>Attacker cannot read or modify the data without the decryption key. Payload is safe.</p>
+      </div>
+      
+      <button id="secure-forward-btn" class="secure-btn hidden">Continue Securely to Server</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Demo for educational purposes only.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

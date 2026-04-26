@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insecure vs Secured Demo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <h1>HTTP vs HTTPS: Security Demo</h1>
+    <p>Experience a live Man-in-the-Middle (MITM) attack simulation. See how payment transactions in Indian Rupees (₹) can be easily hacked over HTTP, and how HTTPS encryption keeps your data safe.</p>
+  </header>
+  <main class="cards">
+    <a href="insecure.html" class="card">
+      <h2>🔓 Insecure (HTTP)</h2>
+      <p>Demonstrates a plain‑HTTP site vulnerable to MITM attacks.</p>
+    </a>
+    <a href="secure.html" class="card">
+      <h2>🔒 Secure (HTTPS)</h2>
+      <p>Same functionality protected by SSL/TLS.</p>
+    </a>
+  </main>
+  <footer class="footer">
+    <p>Demo built for educational purposes. All amounts shown in Indian Rupees (₹).</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
